@@ -1,29 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SISVET - Crie sua conta</title>
 
+    <script>
+        (function () {
+            try {
+                var salvo = localStorage.getItem('sisvet-tema');
+                document.documentElement.setAttribute('data-theme', salvo === 'dark' ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="stylecadastro.css">
     <link rel="icon" href="logo.png">
 </head>
-
 <body>
-    <header class="sisvetbr">
-        <div style="display: flex; flex-direction: row; align-items: center;">
-            <div style="display: flex; flex-direction: row; align-items: center;">
-                <img style="height: 60px;" src="logo.png" alt="SISVET">
-            </div>
-
-            <div style="display: flex; flex-direction: column; line-height: 20px; color: white;">
-                <h2>SISVET</h2>
-                <p style="font-weight: bold;">Sistema integrado de Saúde Veterinária</p>
-            </div>
-        </div>
-    </header>
-
     <main>
         <div class="container">
             <div class="form">
@@ -81,27 +80,25 @@
             </aside>
         </div>
     </main>
+    <!-- Widget de Libras -->
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget({
+            rootPath: 'https://vlibras.gov.br/app',
+            personalization: 'https://vlibras.gov.br/config/default_logo.json',
+            avatar: 'random',
+            position: 'R',
+        });
+    </script>
 
-    <footer class="rodape">
-        <div class="rodape-esq">
-            <div class="brand-footer">
-                <strong>SISVET</strong>
-                <span>Sistema Integrado de Saúde Veterinária</span>
-            </div>
-        </div>
-
-        <div>
-            <p class="copy">© 2024 - SISVET. Todos os direitos reservados.</p>
-        </div>
-
-        <div class="rodape-links">
-            <a href="#">Acessibilidade</a>
-            <span>|</span>
-            <a href="#">Termos de uso</a>
-            <span>|</span>
-            <a href="#">Privacidade</a>
-        </div>
-    </footer>
-    
+    <!-- Widget de acessibilidades adicionais -->
+    <script
+        src="https://cdn.jsdelivr.net/gh/ammarahamed/cocoon-a11y@latest/a11y.min.js"
+        data-position="bottom-right"
+        data-color="#1351B4"
+        data-size="48"
+        data-persist="true"
+        defer>
+    </script>
 </body>
 </html>

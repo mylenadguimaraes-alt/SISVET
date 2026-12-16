@@ -1,72 +1,107 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ajuda | SISVET - Sistema Integrado de Saúde Veterinária</title>
   <meta name="description" content="Central de ajuda do SISVET: entenda o funcionamento previsto da plataforma e esclareça dúvidas sobre cadastro, prontuário e autorizações de acesso.">
+  <script>
+    (function () {
+      try {
+        var salvo = localStorage.getItem('sisvet-tema');
+        document.documentElement.setAttribute('data-theme', salvo === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <link rel="icon" href="assets/img/logo.webp">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ajuda.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-  <link rel="icon" href="logo.png">
   <script src="ajuda.js" defer></script>
 </head>
 <body>
-  <a class="ajuda-pular" href="#conteudo">Ir para o conteúdo</a>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
 
   <header class="topo">
-    <div class="topo-marca">
-      <img src="logo.png" alt="SISVET">
-      <div>
-        <strong>SISVET</strong>
-        <span>Sistema Integrado de Saúde Veterinária</span>
+    <div class="topo-inner">
+      <a class="topo-marca" href="index.html" aria-label="SISVET — Página inicial">
+        <img src="assets/img/logo.webp" alt="Logotipo SISVET" width="44" height="44">
+        <div class="topo-marca-texto">
+          <strong>SISVET</strong>
+          <span>Sistema Integrado de Saúde Veterinária</span>
+        </div>
+      </a>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#features">Sobre o sistema</a>
+        <a href="como-funciona.html">Como funciona</a>
+        <a class="ativo" href="ajuda.html" aria-current="page">Ajuda</a>
+      </nav>
+
+      <div class="topo-dir">
+        <button class="icon-btn icon-busca" type="button" aria-label="Ir para a busca da central de ajuda" data-ir-busca>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+
+        <button class="icon-btn btn-tema" id="btn-tema" type="button" aria-pressed="false" aria-label="Ativar modo escuro" title="Alternar tema claro e escuro">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <button class="btn btn-outline" type="button" onclick="window.location.href='pages/geral/login/escolha.html'">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <span>Entrar</span>
+        </button>
+
+        <button class="btn btn-solid" type="button" onclick="window.location.href='pages/geral/cadastro/cadastro.html'">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>Cadastrar</span>
+        </button>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
-    </div>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-    <nav class="menu" id="menu-principal" aria-label="Navegação principal">
-      <a href="index.html"><span class="ico"><i class="fa-solid fa-house" aria-hidden="true"></i></span> Início</a>
-      <a href="index.html#features">Sobre o sistema</a>
-      <a href="como-funciona.html">Como funciona</a>
-      <a class="ativo" href="ajuda.html" aria-current="page">Ajuda</a>
-    </nav>
-    <div class="topo-dir">
-      <button class="icon-busca" type="button" aria-label="Ir para a busca da central de ajuda" data-ir-busca><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-      <button class="btn btn-outline" type="button"><i class="fa-solid fa-user" aria-hidden="true"></i> Entrar</button>
-      <button class="btn btn-solid" type="button"><i class="fa-solid fa-user" aria-hidden="true"></i> + Cadastrar</button>
     </div>
   </header>
 
   <main id="conteudo">
     <!-- B. HERO + PESQUISA -->
     <section class="ajuda-hero" aria-labelledby="titulo-hero">
-      <div class="ajuda-hero-texto">
-        <span class="badge"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> Central de ajuda</span>
-        <h1 id="titulo-hero">Como podemos ajudar?</h1>
-        <p class="ajuda-subtitulo">Encontre orientações sobre o SISVET, entenda como a plataforma funciona e esclareça suas principais dúvidas.</p>
-        <p class="ajuda-lead">Esta central reúne respostas para as dúvidas mais comuns. Como o SISVET ainda está em desenvolvimento, o conteúdo descreve o funcionamento previsto da plataforma.</p>
+      <div class="container ajuda-hero-grid">
+        <div class="ajuda-hero-texto">
+          <span class="badge"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> Central de ajuda</span>
+          <h1 id="titulo-hero">Como podemos ajudar?</h1>
+          <p class="ajuda-subtitulo">Encontre orientações sobre o SISVET, entenda como a plataforma funciona e esclareça suas principais dúvidas.</p>
+          <p class="ajuda-lead">Esta central reúne respostas para as dúvidas mais comuns. Como o SISVET ainda está em desenvolvimento, o conteúdo descreve o funcionamento previsto da plataforma.</p>
 
-        <div class="ajuda-busca" role="search">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <label class="ajuda-sr" for="ajuda-campo">Pesquisar nas perguntas frequentes</label>
-          <input type="search" id="ajuda-campo" placeholder="Digite sua dúvida, por exemplo: cadastro de animais" autocomplete="off" aria-controls="faq">
-          <button class="ajuda-limpar" id="ajuda-limpar" type="button" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i> Limpar</button>
+          <div class="ajuda-busca" role="search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label class="sr-only" for="ajuda-campo">Pesquisar nas perguntas frequentes</label>
+            <input type="search" id="ajuda-campo" placeholder="Digite sua dúvida, por exemplo: cadastro de animais" autocomplete="off" aria-controls="faq">
+            <button class="ajuda-limpar" id="ajuda-limpar" type="button" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i> Limpar</button>
+          </div>
+          <p class="ajuda-resultado" role="status" aria-live="polite"><span id="ajuda-contagem"></span> <a id="ajuda-ver" href="#faq" hidden>Ver resultados</a></p>
+          <div class="ajuda-sugestoes">
+            <span>Sugestões:</span>
+            <button type="button" data-busca="cadastro">Cadastro</button>
+            <button type="button" data-busca="autorização">Autorizações</button>
+            <button type="button" data-busca="vacinas">Vacinas</button>
+            <button type="button" data-busca="disponível">Disponibilidade</button>
+          </div>
         </div>
-        <p class="ajuda-resultado" role="status" aria-live="polite"><span id="ajuda-contagem"></span> <a id="ajuda-ver" href="#faq" hidden>Ver resultados</a></p>
-        <div class="ajuda-sugestoes">
-          <span>Sugestões:</span>
-          <button type="button" data-busca="cadastro">Cadastro</button>
-          <button type="button" data-busca="autorização">Autorizações</button>
-          <button type="button" data-busca="vacinas">Vacinas</button>
-          <button type="button" data-busca="disponível">Disponibilidade</button>
-        </div>
+        <div class="ajuda-visual" aria-hidden="true"><i class="fa-solid fa-life-ring"></i></div>
       </div>
-      <div class="ajuda-visual" aria-hidden="true"><i class="fa-solid fa-life-ring"></i></div>
     </section>
 
     <!-- C. CATEGORIAS -->
     <section class="ajuda-secao ajuda-secao--suave" id="categorias" aria-labelledby="titulo-categorias">
-      <div class="ajuda-container">
+      <div class="container">
         <div class="ajuda-cabecalho">
           <h2 id="titulo-categorias">Categorias de ajuda</h2>
           <p>Escolha um assunto para ir direto às perguntas relacionadas.</p>
@@ -108,7 +143,7 @@
 
     <!-- D. FAQ -->
     <section class="ajuda-secao ajuda-faq" id="faq" aria-labelledby="titulo-faq">
-      <div class="ajuda-container ajuda-container--estreito">
+      <div class="container ajuda-container--estreito">
         <div class="ajuda-cabecalho">
           <h2 id="titulo-faq">Perguntas frequentes</h2>
         </div>
@@ -231,12 +266,12 @@
 
     <!-- E. AINDA TEM DÚVIDAS -->
     <section class="ajuda-secao ajuda-secao--azul ajuda-contato" aria-labelledby="titulo-contato">
-      <div class="ajuda-container">
+      <div class="container">
         <div class="ajuda-cabecalho">
           <h2 id="titulo-contato">Ainda tem dúvidas?</h2>
           <p>Estamos desenvolvendo o SISVET para tornar a organização das informações de saúde animal mais prática. Consulte as informações disponíveis sobre o projeto e acompanhe sua evolução.</p>
         </div>
-        <div class="botoes ajuda-botoes">
+        <div class="ajuda-botoes">
           <a class="btn btn-solid btn-lg" href="como-funciona.html"><i class="fa-solid fa-route" aria-hidden="true"></i> Ver como funciona</a>
           <a class="btn btn-outline btn-lg" href="index.html#features"><i class="fa-solid fa-paw" aria-hidden="true"></i> Conhecer o SISVET</a>
         </div>
@@ -245,19 +280,61 @@
 
     <!-- F. ESTÁGIO DO PROJETO -->
     <aside class="ajuda-status" aria-label="Estágio do projeto">
-      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-      <p>Estamos trabalhando na evolução do SISVET. As funcionalidades e os recursos serão disponibilizados conforme o avanço do desenvolvimento.</p>
+      <div class="container ajuda-status-inner">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <p>Estamos trabalhando na evolução do SISVET. As funcionalidades e os recursos serão disponibilizados conforme o avanço do desenvolvimento.</p>
+      </div>
     </aside>
   </main>
 
-  <footer class="rodape">
-    <div class="rodape-esq">
-      <div class="brand-footer"><strong>SISVET</strong><span>Sistema Integrado de Saúde Veterinária</span></div>
-    </div>
-    <div><p class="copy">© 2024 - SISVET. Todos os direitos reservados.</p></div>
-    <div class="rodape-links">
-      <a href="#">Acessibilidade</a><span>|</span><a href="#">Termos de uso</a><span>|</span><a href="#">Privacidade</a>
+  <footer class="rodape" aria-label="Rodapé institucional">
+    <div class="container">
+      <div class="rodape-topo">
+        <div class="rodape-marca">
+          <img src="assets/img/logo.webp" alt="Logotipo SISVET" width="40" height="40" loading="lazy" decoding="async">
+          <div>
+            <strong>SISVET</strong>
+            <span>Sistema Integrado de Saúde Veterinária</span>
+          </div>
+        </div>
+        <div class="rodape-regiao">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span>Brasil (Português)</span>
+        </div>
+      </div>
+
+      <div class="rodape-base">
+        <p class="copy">© 2024 - SISVET. Todos os direitos reservados.</p>
+        <div class="rodape-links">
+          <a href="#">Privacidade</a>
+          <span aria-hidden="true">|</span>
+          <a href="#">Termos de uso</a>
+          <span aria-hidden="true">|</span>
+          <a href="acessibilidade/acessibilidade.html"><i class="fa-brands fa-accessible-icon" aria-hidden="true"></i>Acessibilidade</a>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <!-- Widget de Libras -->
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget({
+        rootPath: 'https://vlibras.gov.br/app',
+        personalization: 'https://vlibras.gov.br/config/default_logo.json',
+        avatar: 'random',
+        position: 'R',
+    });
+  </script>
+
+  <!-- Widget de acessibilidades adicionais -->
+    <script
+      src="https://cdn.jsdelivr.net/gh/ammarahamed/cocoon-a11y@latest/a11y.min.js"
+      data-position="bottom-right"
+      data-color="#1351B4"
+      data-size="48"
+      data-persist="true"
+      defer>
+    </script>
 </body>
 </html>

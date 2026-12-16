@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>VetSaúde - Cadastro do Dono de Clínica</title>
 
+    <script>
+        (function () {
+            try {
+                var salvo = localStorage.getItem('sisvet-tema');
+                document.documentElement.setAttribute('data-theme', salvo === 'dark' ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylecadastro.css">
     <link
         rel="stylesheet"
@@ -13,215 +26,326 @@
     >
     <link rel="icon" href="logo.png">
 </head>
-
 <body>
-
-    <header class="sisvetbr">
-        <div style="display: flex; flex-direction: row; align-items: center;">
-            <div style="display: flex; flex-direction: row; align-items: center;">
-                <img style="height: 60px;" src="logo.png" alt="SISVET">
-            </div>
-
-            <div style="display: flex; flex-direction: column; line-height: 20px; color: white;">
-                <h2>SISVET</h2>
-                <p style="font-weight: bold;">Sistema integrado de Saúde Veterinária</p>
-            </div>
-        </div>
-    </header>
-
     <main>
         <div class="container">
 
             <div class="form">
-                <h2>Crie sua conta</h2>
+                <div class="msf-top-nav">
+                    <p class="subtitle">
+                        <a href="cadastro.html">← Voltar para escolha</a>
+                    </p>
+                    <span class="msf-step-badge" data-msf-badge-text>Etapa 1 de 4</span>
+                </div>
 
-                <p class="subtitle">
-                    <a href="cadastro.html">← Voltar para escolha</a>
-                </p>
+                <div class="msf-header">
+                    <h2>Crie sua conta</h2>
+                    <p class="msf-lead">Preencha os dados do responsável em 4 etapas para cadastrar sua gestão de clínicas veterinárias no SISVET.</p>
+                </div>
 
                 <form
                     action="../../../../bd_conexao/php/cadastro_dono_clinica.php"
                     method="post"
                     enctype="multipart/form-data"
+                    data-multistep
+                    novalidate
                 >
 
-                    <h3 class="section">Dados do responsável</h3>
-
-                    <div class="row">
-                        <div class="field">
-                            <label for="nome_completo">Nome completo *</label>
-                            <input
-                                type="text"
-                                id="nome_completo"
-                                name="nome_completo"
-                                placeholder="Digite seu nome completo"
-                                required
-                            >
+                    <div class="msf-card">
+                        <div class="msf-stepper" role="tablist" aria-label="Etapas do cadastro do dono de clínica">
+                            <button type="button" class="msf-step-indicator is-active" aria-current="step">
+                                <span class="msf-step-circle">1</span>
+                                <span class="msf-step-label">Responsável</span>
+                            </button>
+                            <div class="msf-step-connector is-partial" aria-hidden="true">
+                                <span class="msf-step-connector-fill"></span>
+                            </div>
+                            <button type="button" class="msf-step-indicator">
+                                <span class="msf-step-circle">2</span>
+                                <span class="msf-step-label">Endereço</span>
+                            </button>
+                            <div class="msf-step-connector" aria-hidden="true">
+                                <span class="msf-step-connector-fill"></span>
+                            </div>
+                            <button type="button" class="msf-step-indicator">
+                                <span class="msf-step-circle">3</span>
+                                <span class="msf-step-label">Documento</span>
+                            </button>
+                            <div class="msf-step-connector" aria-hidden="true">
+                                <span class="msf-step-connector-fill"></span>
+                            </div>
+                            <button type="button" class="msf-step-indicator">
+                                <span class="msf-step-circle">4</span>
+                                <span class="msf-step-label">Acesso</span>
+                            </button>
                         </div>
 
-                        <div class="field">
-                            <label for="cpf">CPF *</label>
-                            <input
-                                type="text"
-                                id="cpf"
-                                name="cpf"
-                                placeholder="000.000.000-00"
-                                maxlength="14"
-                                required
-                            >
+                        <div class="msf-alert" data-msf-alert role="alert">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span>Verifique os campos destacados antes de avançar para a próxima etapa.</span>
+                        </div>
+
+                        <!-- ETAPA 1: DADOS DO RESPONSÁVEL -->
+                        <div class="msf-step is-active" data-step-title="Dados do responsável">
+                            <h3 class="section">Dados do responsável</h3>
+                            <p class="msf-step-desc">Informe os dados pessoais e de contato do responsável pela clínica.</p>
+
+                            <div class="row">
+                                <div class="field">
+                                    <label for="nome_completo">Nome completo *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="nome_completo"
+                                            name="nome_completo"
+                                            placeholder="Digite seu nome completo"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-user msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="cpf">CPF *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="cpf"
+                                            name="cpf"
+                                            placeholder="000.000.000-00"
+                                            maxlength="14"
+                                            inputmode="numeric"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-id-card msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row row--3">
+                                <div class="field">
+                                    <label for="email">E-mail *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            placeholder="Digite seu e-mail"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-envelope msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="telefone">Telefone *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="tel"
+                                            id="telefone"
+                                            name="telefone"
+                                            placeholder="(00) 00000-0000"
+                                            maxlength="15"
+                                            inputmode="numeric"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-phone msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="data_nascimento">Data de nascimento *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="date"
+                                            id="data_nascimento"
+                                            name="data_nascimento"
+                                            required
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETAPA 2: ENDEREÇO DO RESPONSÁVEL -->
+                        <div class="msf-step" data-step-title="Endereço do responsável" aria-hidden="true">
+                            <h3 class="section">Endereço do responsável</h3>
+                            <p class="msf-step-desc">Informe o endereço completo do responsável legal.</p>
+
+                            <div class="row">
+                                <div class="field">
+                                    <label for="cep">CEP *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="cep"
+                                            name="cep"
+                                            placeholder="00000-000"
+                                            maxlength="9"
+                                            inputmode="numeric"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-location-dot msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="rua">Endereço *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="rua"
+                                            name="rua"
+                                            placeholder="Digite o endereço"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-road msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="field">
+                                    <label for="numero">Número *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="numero"
+                                            name="numero"
+                                            placeholder="Número do imóvel"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-hashtag msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="complemento">Complemento</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="complemento"
+                                            name="complemento"
+                                            placeholder="Apto, bloco, etc."
+                                        >
+                                        <i class="fa-solid fa-building msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row row--3">
+                                <div class="field">
+                                    <label for="bairro">Bairro *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="bairro"
+                                            name="bairro"
+                                            placeholder="Digite o bairro"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-map msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="cidade">Cidade *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="cidade"
+                                            name="cidade"
+                                            placeholder="Digite a cidade"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-city msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="estado">Estado *</label>
+                                    <div class="msf-input-wrap">
+                                        <input
+                                            type="text"
+                                            id="estado"
+                                            name="estado"
+                                            placeholder="RJ"
+                                            maxlength="2"
+                                            required
+                                        >
+                                        <i class="fa-solid fa-flag msf-field-icon" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETAPA 3: DOCUMENTAÇÃO -->
+                        <div class="msf-step" data-step-title="Documentação" aria-hidden="true">
+                            <h3 class="section">Documentação</h3>
+                            <p class="msf-step-desc">Anexe um documento oficial com foto para validação do cadastro.</p>
+
+                            <div class="field">
+                                <label for="documento_identificacao">
+                                    Documento de identificação *
+                                </label>
+                                <input
+                                    type="file"
+                                    id="documento_identificacao"
+                                    name="documento_identificacao"
+                                    accept=".pdf,.jpg,.jpeg,.png"
+                                    required
+                                >
+                                <span class="msf-file-info">Formatos aceitos: PDF, JPG ou PNG.</span>
+                            </div>
+                        </div>
+
+                        <!-- ETAPA 4: DADOS DE ACESSO E REVISÃO -->
+                        <div class="msf-step" data-step-title="Dados de acesso" aria-hidden="true">
+                            <h3 class="section">Dados de acesso</h3>
+                            <p class="msf-step-desc">Crie sua senha de acesso e revise todos os dados preenchidos.</p>
+
+                            <div class="field">
+                                <label for="senha">Senha *</label>
+                                <div class="msf-input-wrap">
+                                    <input
+                                        type="password"
+                                        id="senha"
+                                        name="senha"
+                                        placeholder="Crie uma senha (mínimo 8 caracteres)"
+                                        minlength="8"
+                                        required
+                                    >
+                                    <button type="button" class="msf-toggle-pass" data-msf-toggle-pass aria-label="Mostrar senha">
+                                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="msf-review" aria-live="polite">
+                                <div class="msf-review-header">
+                                    <h4><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Revisão dos dados informados</h4>
+                                </div>
+                                <div class="msf-review-groups" data-msf-review></div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="field">
-                            <label for="email">E-mail *</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="Digite seu e-mail"
-                                required
-                            >
-                        </div>
+                    <div class="msf-actions msf-actions--single">
+                        <button class="btn msf-btn-prev" type="button" data-msf-prev style="display: none;">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            <span>Etapa anterior</span>
+                        </button>
 
-                        <div class="field">
-                            <label for="telefone">Telefone *</label>
-                            <input
-                                type="tel"
-                                id="telefone"
-                                name="telefone"
-                                placeholder="(00) 00000-0000"
-                                required
-                            >
-                        </div>
+                        <button class="btn" type="button" data-msf-next>
+                            <span>Próxima etapa</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+
+                        <button class="btn" type="submit" style="display: none;">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                            <span>Criar conta do responsável</span>
+                        </button>
                     </div>
-
-                    <div class="row">
-                        <div class="field">
-                            <label for="data_nascimento">Data de nascimento *</label>
-                            <input
-                                type="date"
-                                id="data_nascimento"
-                                name="data_nascimento"
-                                required
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="documento_identificacao">
-                                Documento de identificação *
-                            </label>
-                            <input
-                                type="file"
-                                id="documento_identificacao"
-                                name="documento_identificacao"
-                                accept=".pdf,.jpg,.jpeg,.png"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <h3 class="section">Endereço do responsável</h3>
-
-                    <div class="row">
-                        <div class="field">
-                            <label for="cep">CEP *</label>
-                            <input
-                                type="text"
-                                id="cep"
-                                name="cep"
-                                placeholder="00000-000"
-                                maxlength="9"
-                                required
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="rua">Endereço *</label>
-                            <input
-                                type="text"
-                                id="rua"
-                                name="rua"
-                                placeholder="Digite o endereço"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="field">
-                            <label for="numero">Número *</label>
-                            <input
-                                type="text"
-                                id="numero"
-                                name="numero"
-                                placeholder="Número do imóvel"
-                                required
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="complemento">Complemento</label>
-                            <input
-                                type="text"
-                                id="complemento"
-                                name="complemento"
-                                placeholder="Apto, bloco, etc."
-                            >
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="field">
-                            <label for="bairro">Bairro *</label>
-                            <input
-                                type="text"
-                                id="bairro"
-                                name="bairro"
-                                required
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="cidade">Cidade *</label>
-                            <input
-                                type="text"
-                                id="cidade"
-                                name="cidade"
-                                required
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="estado">Estado *</label>
-                            <input
-                                type="text"
-                                id="estado"
-                                name="estado"
-                                placeholder="RJ"
-                                maxlength="2"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <h3 class="section">Dados de acesso</h3>
-
-                    <div class="field">
-                        <label for="senha">Senha *</label>
-                        <input
-                            type="password"
-                            id="senha"
-                            name="senha"
-                            placeholder="Crie uma senha"
-                            minlength="8"
-                            required
-                        >
-                    </div>
-
-                    <button class="btn" type="submit">
-                        Criar conta do responsável
-                    </button>
 
                 </form>
             </div>
@@ -242,29 +366,27 @@
 
         </div>
     </main>
-
-    <footer class="rodape">
-        <div class="rodape-esq">
-            <div class="brand-footer">
-                <strong>SISVET</strong>
-                <span>Sistema Integrado de Saúde Veterinária</span>
-            </div>
-        </div>
-
-        <div>
-            <p class="copy">© 2024 - SISVET. Todos os direitos reservados.</p>
-        </div>
-
-        <div class="rodape-links">
-            <a href="#">Acessibilidade</a>
-            <span>|</span>
-            <a href="#">Termos de uso</a>
-            <span>|</span>
-            <a href="#">Privacidade</a>
-        </div>
-    </footer>
-
     <script src="js/mascara.js"></script>
+    <script src="js/multistep-form.js"></script>
+    <!-- Widget de Libras -->
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget({
+            rootPath: 'https://vlibras.gov.br/app',
+            personalization: 'https://vlibras.gov.br/config/default_logo.json',
+            avatar: 'random',
+            position: 'R',
+        });
+    </script>
 
+    <!-- Widget de acessibilidades adicionais -->
+    <script
+        src="https://cdn.jsdelivr.net/gh/ammarahamed/cocoon-a11y@latest/a11y.min.js"
+        data-position="bottom-right"
+        data-color="#1351B4"
+        data-size="48"
+        data-persist="true"
+        defer>
+    </script>
 </body>
 </html>
