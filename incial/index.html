@@ -1,96 +1,754 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SISVET - Sistema Integrado de Saúde Veterinária</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <title>SISVET — Sistema Integrado de Saúde Veterinária</title>
+  <meta name="description" content="SISVET: plataforma digital voltada à saúde e ao bem-estar dos animais de estimação, reunindo a história de saúde, documentos e autorizações clínicas do seu pet em um só lugar.">
+  <script>
+    (function () {
+      try {
+        var salvo = localStorage.getItem('sisvet-tema');
+        document.documentElement.setAttribute('data-theme', salvo === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-  <link rel="icon" href="logo.png">
-  <script type="module" src="inicio.js"></script>
+  <link rel="icon" href="assets/img/logo.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="inicio.js" defer></script>
 </head>
 <body>
+  <a class="pular-conteudo" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- CABEÇALHO / MENU PRINCIPAL -->
   <header class="topo">
-    <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menu" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">
-      <i class="fa-solid fa-bars"></i>
-    </button>
-      <div style="display: flex; flex-direction: row; align-items: center;">
-        <div style="display:flex; flex-direction: row; align-items: center;">
-          <img style="height: 60px;" src="logo.png" alt="SISVET">
+    <div class="topo-inner">
+      <a class="topo-marca" href="index.html" aria-label="SISVET - Sistema Integrado de Saúde Veterinária - Página inicial">
+        <img src="assets/img/logo.webp" alt="Logotipo SISVET" width="44" height="44">
+        <div class="topo-marca-texto">
+          <strong>SISVET</strong>
+          <span>Sistema Integrado de Saúde Veterinária</span>
         </div>
-        <div style=" display: flex; flex-direction: column; line-height: 20px; color: white;">
-          <h2>SISVET</h2>
-          <p>Sistema integrado de Saúde Veterinária</p>
-        </div>
+      </a>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <a class="ativo" href="index.html" aria-current="page">Início</a>
+        <a href="#features">Sobre o sistema</a>
+        <a href="como-funciona.html">Como funciona</a>
+        <a href="ajuda.html">Ajuda</a>
+      </nav>
+
+      <div class="topo-dir">
+        <button class="icon-btn icon-busca" id="btn-busca" type="button" aria-expanded="false" aria-controls="barra-busca" aria-label="Buscar na página">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+
+        <button class="icon-btn btn-tema" id="btn-tema" type="button" aria-pressed="false" aria-label="Ativar modo escuro" title="Alternar tema claro e escuro">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <button class="btn btn-outline" type="button" onclick="window.location.href='pages/geral/login/escolha.html'">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <span>Entrar</span>
+        </button>
+
+        <button class="btn btn-solid" type="button" onclick="window.location.href='pages/geral/cadastro/cadastro.html'">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>Cadastrar</span>
+        </button>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
-    <nav class="menu" id="menu-principal">
-      <a class="ativo" href="#"><span class="ico"><i class="fa-solid fa-house"></i></span> Início</a>
-      <a href="#features">Sobre o sistema</a>
-      <a href="como-funciona.html">Como funciona</a>
-      <a href="ajuda.html">Ajuda</a>
-    </nav>
-    <div class="topo-dir">
-      <button class="icon-busca"><i class="fa-solid fa-magnifying-glass"></i></button>
-      <button class="btn btn-outline" onclick="window.location.href='pages/geral/login/escolha.html'"><i class="fa-solid fa-user"></i> Entrar</button>
-      <button class="btn btn-solid" onclick="window.location.href='pages/geral/cadastro/cadastro.html'"><i class="fa-solid fa-user"></i> + Cadastrar</button>
+    </div>
+
+    <!-- Barra de busca rápida -->
+    <div class="barra-busca" id="barra-busca" hidden>
+      <div class="container barra-busca-inner">
+        <label class="sr-only" for="campo-busca-inicio">Buscar nesta página</label>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="campo-busca-inicio" type="search" placeholder="Busque por carteira digital, tutores, clínicas, autorizações...">
+        <span class="busca-status" id="busca-status" aria-live="polite"></span>
+        <button class="btn-fechar-busca" id="btn-fechar-busca" type="button" aria-label="Fechar busca">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </header>
-  <main class="hero">
-    <div class="hero-texto">
-      <span class="badge"> <i class="fa-solid fa-paw"></i>Saúde e bem-estar para o seu pet</span>
-      <h1>SISVET</h1>
-      <h2>O prontuário do seu animal, sempre com você.</h2>
-      <p>O SISVET é uma plataforma segura e integrada que conecta tutores, clínicas e profissionais da saúde animal, garantindo um histórico completo e organizado da saúde do seu pet.</p>
-      <div class="botoes">
-        <a class="btn btn-solid btn-lg" href="pages/geral/login/login.html"><i class="fa-solid fa-user"></i> Acessar minha conta</a>
-        <a class="btn btn-outline btn-lg" href="pages/geral/cadastro/cadastro.html"><i class="fa-solid fa-user"></i> + Criar conta</a>
+
+  <main id="conteudo-principal">
+    <!-- 1. CARROSSEL HERO EM LARGURA TOTAL -->
+    <section class="hero-carrossel" id="hero-carrossel" aria-roledescription="carrossel" aria-label="Destaques do SISVET">
+      <!-- Camada 1: Slides de fundo empilhados -->
+      <div class="carrossel-fundos" aria-hidden="true">
+        <div class="carrossel-bg-slide ativo" data-bg-slide="0">
+          <img
+            src="assets/img/GatoECachorroDeitados.webp"
+            alt=""
+            class="carrossel-img"
+            style="object-position: center 22%;"
+            fetchpriority="high"
+            decoding="sync"
+          >
+        </div>
+        <div class="carrossel-bg-slide" data-bg-slide="1">
+          <img
+            src="assets/img/GatosNaNeve.webp"
+            alt=""
+            class="carrossel-img"
+            style="object-position: 62% 28%;"
+            decoding="async"
+          >
+        </div>
+        <div class="carrossel-bg-slide" data-bg-slide="2">
+          <img
+            src="assets/img/CachorroNaPraia.webp"
+            alt=""
+            class="carrossel-img"
+            style="object-position: 58% 58%;"
+            decoding="async"
+          >
+        </div>
+        <div class="carrossel-bg-slide" data-bg-slide="3">
+          <img
+            src="assets/img/CachorroNoJardim.webp"
+            alt=""
+            class="carrossel-img"
+            style="object-position: 55% 36%;"
+            decoding="async"
+          >
+        </div>
       </div>
-    </div>
-    <div class="hero-imagem">
-      <div class="shape-azul"></div>
-      <div class="shape-verde"></div>
-      <div class="shape-amarelo"></div>
-      <img src="imagemcachorrogato.png" alt="Cachorro Golden e gato">
-      <div class="selo">
-        <span><i class="fa-solid fa-paw"></i></span>
-        <div>Mais cuidado,<br>mais vida.</div>
+
+      <!-- Camada 2: Overlay escuro -->
+      <div class="carrossel-gradiente" aria-hidden="true"></div>
+
+      <!-- Camada 3: Conteúdo alinhado ao container do site -->
+      <div class="carrossel-conteudo-area">
+        <div class="container">
+          <div class="carrossel-textos" id="carrossel-trilha" aria-live="off">
+            <!-- Slide 1 -->
+            <article class="carrossel-slide ativo" data-slide="0" aria-roledescription="slide" aria-label="Slide 1 de 4" aria-hidden="false">
+              <span class="carrossel-badge">
+                <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                Saúde e bem-estar animal
+              </span>
+              <h1>A carteira de saúde digital do seu pet, sempre com você.</h1>
+              <p>Reúna o histórico de saúde de cada animal em um único ambiente digital, evitando que informações importantes fiquem dispersas entre papéis e diferentes estabelecimentos.</p>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="carrossel-slide" data-slide="1" aria-roledescription="slide" aria-label="Slide 2 de 4" aria-hidden="true">
+              <span class="carrossel-badge">
+                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+                Acompanhamento contínuo
+              </span>
+              <h2>Cuidar vai além de levar ao veterinário quando fica doente.</h2>
+              <p>Acompanhe a saúde do seu animal ao longo de toda a vida, mantendo consultas, vacinas, exames e registros sempre organizados e fáceis de consultar.</p>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="carrossel-slide" data-slide="2" aria-roledescription="slide" aria-label="Slide 3 de 4" aria-hidden="true">
+              <span class="carrossel-badge">
+                <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+                Integração entre tutores e clínicas
+              </span>
+              <h2>Relação mais organizada entre tutores, veterinários e clínicas.</h2>
+              <p>O SISVET aproxima tutores e profissionais da saúde animal, facilitando o acesso às informações do pet e contribuindo para a continuidade dos cuidados.</p>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="carrossel-slide" data-slide="3" aria-roledescription="slide" aria-label="Slide 4 de 4" aria-hidden="true">
+              <span class="carrossel-badge">
+                <i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+                Documentos e autorizações clínicas
+              </span>
+              <h2>Praticidade com documentos e autorizações veterinárias.</h2>
+              <p>Organize registros clínicos e autorizações em um espaço digital de referência para a vida e a saúde dos animais de estimação.</p>
+            </article>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <!-- Camada 4: Setas alinhadas às margens do container -->
+      <button class="carrossel-seta carrossel-seta--ant" id="carrossel-ant" type="button" aria-label="Imagem anterior">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button class="carrossel-seta carrossel-seta--prox" id="carrossel-prox" type="button" aria-label="Próxima imagem">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <!-- Camada 5: Indicador Elastic/Worm e botão de pausa centralizados na base -->
+      <div class="carrossel-rodape">
+        <div class="container carrossel-controles-bar">
+          <div class="worm-indicador" id="worm-indicador" role="group" aria-label="Indicador de imagens do carrossel">
+            <div class="worm-trilha-clip" id="worm-trilha-clip">
+              <div class="worm-trilha" id="worm-trilha">
+                <button class="worm-slot ativo" type="button" aria-label="Ir para a imagem 1 de 4" aria-current="true" data-ir-slide="0">
+                  <span class="worm-slot-traco" aria-hidden="true"></span>
+                </button>
+                <button class="worm-slot" type="button" aria-label="Ir para a imagem 2 de 4" aria-current="false" data-ir-slide="1">
+                  <span class="worm-slot-traco" aria-hidden="true"></span>
+                </button>
+                <button class="worm-slot" type="button" aria-label="Ir para a imagem 3 de 4" aria-current="false" data-ir-slide="2">
+                  <span class="worm-slot-traco" aria-hidden="true"></span>
+                </button>
+                <button class="worm-slot" type="button" aria-label="Ir para a imagem 4 de 4" aria-current="false" data-ir-slide="3">
+                  <span class="worm-slot-traco" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="worm-pilula" id="worm-pilula" aria-hidden="true">
+                <span class="worm-progresso" id="worm-progresso"></span>
+              </div>
+              <div class="worm-pilula worm-pilula--clone" id="worm-pilula-clone" aria-hidden="true" hidden></div>
+            </div>
+          </div>
+
+          <button
+            class="carrossel-pausa"
+            id="carrossel-pausa"
+            type="button"
+            aria-pressed="false"
+            aria-label="Pausar rotação automática do carrossel"
+            title="Pausar carrossel"
+          >
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GRADE BENTO 2x2 -->
+    <section class="secao" id="features" aria-labelledby="titulo-bento">
+      <div class="container">
+        <div class="secao-cabecalho revelar">
+          <h2 id="titulo-bento">Ferramentas que conectam<br>cada etapa do cuidado.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card revelar" data-busca-texto="carteira de saúde digital histórico veterinário consultas vacinas exames medicamentos">
+            <div class="bento-texto">
+              <h3>Carteira de saúde digital</h3>
+              <p>Reúna o histórico de saúde de cada animal em um só ambiente digital, com informações organizadas e fáceis de consultar.</p>
+            </div>
+            <div class="bento-midia">
+              <img
+                src="assets/img/GatoFundoAzul.webp"
+                alt=""
+                style="object-position: center 22%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+
+          <article class="bento-card revelar" data-busca-texto="tutores acompanhamento vida cuidados pet prevenção">
+            <div class="bento-texto">
+              <h3>Tutores e acompanhamento</h3>
+              <p>Facilite o dia a dia mantendo os registros de vida e cuidados do seu pet organizados e disponíveis sempre que precisar.</p>
+            </div>
+            <div class="bento-midia">
+              <img
+                src="assets/img/PugFundoRosa.webp"
+                alt=""
+                style="object-position: 55% 28%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+
+          <article class="bento-card revelar" data-busca-texto="veterinários clínicas continuidade atendimento integração">
+            <div class="bento-texto">
+              <h3>Veterinários e clínicas</h3>
+              <p>Aproxime tutores e profissionais da saúde animal, facilitando o acesso às informações e a continuidade dos cuidados.</p>
+            </div>
+            <div class="bento-midia">
+              <img
+                src="assets/img/GatoFundoRosa.webp"
+                alt=""
+                style="object-position: 55% 28%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+
+          <article class="bento-card revelar" data-busca-texto="documentos autorizações clínicas registros papéis">
+            <div class="bento-texto">
+              <h3>Documentos e autorizações</h3>
+              <p>Mais praticidade na relação com clínicas e veterinários, centralizando documentos e autorizações clínicas.</p>
+            </div>
+            <div class="bento-midia">
+              <img
+                src="assets/img/CacatuaFundoCinza.webp"
+                alt=""
+                style="object-position: 55% 28%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VITRINE PANORÂMICA COM SELOS FLUTUANTES -->
+    <section class="secao secao--compacta" aria-labelledby="titulo-panoramica" data-busca-texto="dados dispersos papéis estabelecimentos história reunida">
+      <div class="container">
+        <div class="panoramica-topo revelar">
+          <h2 id="titulo-panoramica">A história do seu pet,<br>sem dados dispersos.</h2>
+          <div class="panoramica-desc">
+            <p>Evite que informações importantes fiquem espalhadas entre papéis, documentos avulsos e diferentes estabelecimentos veterinários.</p>
+            <a class="link-seta" href="pages/geral/cadastro/cadastro.html">Ver como funciona na prática <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="panoramica-palco revelar">
+          <img
+            src="assets/img/GatoFundoBranco.webp"
+            alt=""
+            style="object-position: 55% 28%;"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="panoramica-pilulas" aria-label="Pilares do SISVET">
+            <span class="pilula-flutuante pilula-1">
+              <i class="fa-solid fa-id-card-clip" aria-hidden="true"></i>
+              Carteira de saúde digital
+            </span>
+            <span class="pilula-flutuante pilula-2">
+              <i class="fa-solid fa-notes-medical" aria-hidden="true"></i>
+              Histórico veterinário organizado
+            </span>
+            <span class="pilula-flutuante pilula-3">
+              <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+              Autorizações clínicas
+            </span>
+            <span class="pilula-flutuante pilula-4">
+              <i class="fa-solid fa-heart" aria-hidden="true"></i>
+              Acompanhamento contínuo
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACORDEÃO DE PERFIS E MOMENTOS -->
+    <section class="secao" id="perfis" aria-labelledby="titulo-perfis" data-busca-texto="tutores médicos veterinários clínicas acompanhamento preventivo">
+      <div class="container">
+        <div class="secao-cabecalho revelar">
+          <h2 id="titulo-perfis">Organização pensada para<br>cada perfil e momento de cuidado.</h2>
+        </div>
+
+        <div class="acordeao-lista revelar">
+          <details class="acordeao-item">
+            <summary>
+              <span>Tutores de animais de estimação</span>
+              <span class="acordeao-icone" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <div class="acordeao-corpo">
+              <p>Tenha um ambiente digital dedicado à vida e à saúde de cada pet, reunindo histórico veterinário, documentos e autorizações clínicas para consultar sempre que necessário.</p>
+              <a class="link-seta" href="pages/geral/cadastro/cadastro-tutor.html">Criar conta como tutor <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+
+          <details class="acordeao-item">
+            <summary>
+              <span>Médicos-veterinários</span>
+              <span class="acordeao-icone" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <div class="acordeao-corpo">
+              <p>Aproxime-se do histórico de saúde dos animais atendidos, facilitando o acesso às informações clínicas e contribuindo para a continuidade dos cuidados.</p>
+              <a class="link-seta" href="como-funciona.html">Entender o fluxo para profissionais <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+
+          <details class="acordeao-item">
+            <summary>
+              <span>Clínicas veterinárias</span>
+              <span class="acordeao-icone" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <div class="acordeao-corpo">
+              <p>Conte com mais praticidade na relação com tutores e profissionais, organizando documentos e autorizações clínicas em um fluxo integrado.</p>
+              <a class="link-seta" href="como-funciona.html">Conhecer a integração com clínicas <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+
+          <details class="acordeao-item">
+            <summary>
+              <span>Acompanhamento preventivo ao longo da vida</span>
+              <span class="acordeao-icone" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <div class="acordeao-corpo">
+              <p>Cuidar de um animal envolve muito mais do que agir apenas quando ele adoece: acompanhe sua saúde de forma contínua e mantenha os registros sempre acessíveis.</p>
+              <a class="link-seta" href="ajuda.html">Ver perguntas frequentes <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BLOCO DE DESTAQUE AZUL SUAVE -->
+    <section class="secao secao--compacta" aria-labelledby="titulo-destaque-azul" data-busca-texto="cuidado contínuo informação organizada centralização">
+      <div class="container">
+        <div class="bloco-azul revelar">
+          <div class="bloco-azul-esq">
+            <h2 id="titulo-destaque-azul">Mais organização<br>para a saúde do seu pet.</h2>
+            <p>Um espaço digital de referência que reúne informações importantes em um só lugar para tutores e profissionais.</p>
+            <a class="btn btn-solid btn-lg" href="pages/geral/cadastro/cadastro.html">
+              Começar agora
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <ul class="bloco-azul-dir">
+            <li>
+              <span class="check-ico" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+              <div>
+                <strong>História de saúde unificada</strong>
+                <p>Cada animal com seu próprio registro digital, evitando informações perdidas entre papéis.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-ico" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+              <div>
+                <strong>Continuidade entre atendimentos</strong>
+                <p>Mais facilidade para tutores, veterinários e clínicas acompanharem a evolução do animal.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-ico" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+              <div>
+                <strong>Documentos e autorizações centralizados</strong>
+                <p>Praticidade no dia a dia para lidar com registros e autorizações clínicas.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VITRINE CENTRALIZADA -->
+    <section class="secao" id="carteira-digital" aria-labelledby="titulo-vitrine-central" data-busca-texto="carteira de saúde digital referência vida saúde pets">
+      <div class="container">
+        <div class="secao-cabecalho revelar">
+          <h2 id="titulo-vitrine-central">Conheça a carteira de saúde<br>digital do SISVET.</h2>
+        </div>
+
+        <div class="vitrine-central-card revelar">
+          <div class="vitrine-central-frame">
+            <img
+              src="assets/img/CachorroFundoVermelho.webp"
+              alt=""
+              style="object-position: center 22%;"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="callout-tag callout-1">Histórico de vida e cuidados</span>
+            <span class="callout-tag callout-2">Documentos veterinários</span>
+            <span class="callout-tag callout-3">Autorizações clínicas</span>
+          </div>
+        </div>
+
+        <div class="vitrine-central-rodape revelar">
+          <p>Cada animal tem sua própria história de saúde reunida digitalmente, tornando o acompanhamento veterinário mais acessível e prático no dia a dia.</p>
+          <a class="link-seta" href="como-funciona.html">Explorar como funciona <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GRADE DE 3 COLUNAS + FAIXA HORIZONTAL -->
+    <section class="secao secao--compacta" aria-labelledby="titulo-tres-colunas" data-busca-texto="explore acompanhamento histórico documentos clínicas">
+      <div class="container">
+        <div class="secao-subcabecalho revelar">
+          <h2 id="titulo-tres-colunas">Explore os pilares da plataforma</h2>
+        </div>
+
+        <div class="tres-colunas-grid">
+          <article class="studio-card revelar">
+            <div class="studio-card-topo">
+              <h3>Histórico acessível</h3>
+              <a class="link-seta" href="como-funciona.html">Consultar registros <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="studio-card-midia">
+              <img
+                src="assets/img/CachorroShibaDeOculosEscuro.webp"
+                alt=""
+                style="object-position: center 62%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+
+          <article class="studio-card revelar">
+            <div class="studio-card-topo">
+              <h3>Cuidado contínuo</h3>
+              <a class="link-seta" href="como-funciona.html">Acompanhar saúde <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="studio-card-midia">
+              <img
+                src="assets/img/CachorroShibaFundoRosa.webp"
+                alt=""
+                style="object-position: center 64%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+
+          <article class="studio-card revelar">
+            <div class="studio-card-topo">
+              <h3>Autorizações práticas</h3>
+              <a class="link-seta" href="ajuda.html">Saiba mais <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="studio-card-midia">
+              <img
+                src="assets/img/CachorroDeOculusVermelhoDeCoracao.webp"
+                alt=""
+                style="object-position: center 38%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+        </div>
+
+        <article class="faixa-horizontal revelar">
+          <div class="faixa-horizontal-midia">
+            <img
+              src="assets/img/FotoCompridaGatoFundoRosa.webp"
+              alt=""
+              style="object-position: 55% 28%;"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="faixa-horizontal-texto">
+            <h3>Um espaço digital de referência para a vida e a saúde dos pets.</h3>
+            <p>Reúna informações importantes em um só lugar para facilitar o acompanhamento entre tutores, veterinários e clínicas.</p>
+            <a class="link-seta" href="ajuda.html">Acessar central de ajuda <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. BLOCO EDITORIAL ASSIMÉTRICO -->
+    <section class="secao" aria-labelledby="titulo-editorial-split">
+      <div class="container">
+        <div class="split-editorial revelar">
+          <div class="split-editorial-principal">
+            <img
+              src="assets/img/GatoOlhoVerdeFundoAzul.webp"
+              alt=""
+              style="object-position: 55% 28%;"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+
+          <div class="split-editorial-conteudo">
+            <h2 id="titulo-editorial-split">CUIDADO QUE ACOMPANHA TODA A VIDA DO PET</h2>
+            <p>Manter o histórico veterinário organizado faz diferença em cada etapa da vida do animal, aproximando tutores e profissionais no dia a dia.</p>
+            <a class="link-seta" href="pages/geral/cadastro/cadastro.html">Criar minha conta <span aria-hidden="true">→</span></a>
+
+            <div class="split-editorial-miniatura">
+              <img
+                src="assets/img/GatoOlhoVerdeFundoAzul.webp"
+                alt=""
+                style="object-position: 55% 28%;"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MANIFESTO TIPOGRÁFICO -->
+    <section class="secao secao--manifesto" aria-label="Propósito do SISVET">
+      <div class="container">
+        <p class="manifesto-texto revelar">
+          A SISVET parte da ideia de que cuidar de um animal
+          <span class="manifesto-tag"><i class="fa-solid fa-paw" aria-hidden="true"></i> saúde</span>
+          envolve muito mais do que levá-lo ao veterinário quando ele fica doente. É necessário acompanhar sua vida, manter
+          <span class="manifesto-tag"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> histórico</span>
+          e informações organizadas e facilitar o acesso com
+          <span class="manifesto-tag"><i class="fa-solid fa-hospital" aria-hidden="true"></i> clínicas</span>
+          sempre que necessário.
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. FAIXA DE CHAMADA PARA AÇÃO -->
+    <section class="secao-escura" aria-labelledby="titulo-cta-final">
+      <div class="container">
+        <div class="secao-escura-topo revelar">
+          <h2 id="titulo-cta-final">Comece a organizar a saúde do seu pet com o SISVET.</h2>
+          <div class="secao-escura-links">
+            <a href="pages/geral/cadastro/cadastro.html">Criar conta <span aria-hidden="true">→</span></a>
+            <a href="pages/geral/login/escolha.html">Acessar minha conta <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="secao-escura-base revelar">
+          <div class="secao-escura-info">
+            <strong>Sistema Integrado de Saúde Veterinária</strong>
+            <p>Plataforma digital voltada à saúde e ao bem-estar dos animais de estimação, conectando tutores, veterinários e clínicas.</p>
+          </div>
+          <div class="secao-escura-icones" aria-hidden="true">
+            <span><i class="fa-solid fa-paw"></i></span>
+            <span><i class="fa-solid fa-file-medical"></i></span>
+            <span><i class="fa-solid fa-user-doctor"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. DIRETÓRIO DE RECURSOS EM 2 COLUNAS -->
+    <section class="secao secao--recursos" aria-labelledby="titulo-recursos">
+      <div class="container">
+        <div class="secao-subcabecalho revelar">
+          <h2 id="titulo-recursos">Recursos e navegação</h2>
+        </div>
+
+        <div class="recursos-grid revelar">
+          <a class="recurso-item" href="como-funciona.html">
+            <span>Como funciona o SISVET</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="recurso-item" href="ajuda.html">
+            <span>Central de ajuda e perguntas frequentes</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="recurso-item" href="#carteira-digital">
+            <span>Carteira de saúde digital do pet</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="recurso-item" href="#perfis">
+            <span>Tutores, médicos-veterinários e clínicas</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="recurso-item" href="pages/geral/login/escolha.html">
+            <span>Entrar na plataforma</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="recurso-item" href="pages/geral/cadastro/cadastro.html">
+            <span>Cadastrar novo usuário</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
-  <section class="features" id="features">
-    <h3>Tudo o que seu pet precisa, em um só lugar</h3>
-    <div class="grid">
-      <div class="card">
-        <div class="circulo verde"><span><i class="fa-solid fa-file"></i></span></div>
-        <h4>Prontuário completo</h4>
-        <p>Histórico de consultas, vacinas, exames, medicamentos e muito mais.</p>
+
+  <!-- 12. RODAPÉ MULTI-COLUNAS -->
+  <footer class="rodape" aria-label="Rodapé institucional">
+    <div class="container">
+      <div class="rodape-topo">
+        <div class="rodape-marca">
+          <img src="assets/img/logo.webp" alt="Logotipo SISVET" width="40" height="40" loading="lazy" decoding="async">
+          <div>
+            <strong>SISVET</strong>
+            <span>Sistema Integrado de Saúde Veterinária</span>
+          </div>
+        </div>
+        <div class="rodape-regiao">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span>Brasil (Português)</span>
+        </div>
       </div>
-      <div class="card">
-        <div class="circulo azul"><span><i class="fa-solid fa-hospital"></i></span></div>
-        <h4>Clínicas e profissionais</h4>
-        <p>Encontre clínicas e veterinários credenciados e autorize o acesso ao prontuário do seu animal.</p>
+
+      <div class="rodape-colunas">
+        <div class="rodape-col">
+          <h3>Plataforma</h3>
+          <ul>
+            <li><a href="#">Carteira de saúde digital</a></li>
+            <li><a href="#">Histórico veterinário</a></li>
+            <li><a href="#">Documentos clínicos</a></li>
+            <li><a href="#">Autorizações clínicas</a></li>
+          </ul>
+        </div>
+
+        <div class="rodape-col">
+          <h3>Para quem é</h3>
+          <ul>
+            <li><a href="#">Tutores de pets</a></li>
+            <li><a href="#">Médicos-veterinários</a></li>
+            <li><a href="#">Clínicas veterinárias</a></li>
+            <li><a href="#">Acompanhamento contínuo</a></li>
+          </ul>
+        </div>
+
+        <div class="rodape-col">
+          <h3>Institucional</h3>
+          <ul>
+            <li><a href="#features">Sobre o SISVET</a></li>
+            <li><a href="como-funciona.html">Como funciona</a></li>
+            <li><a href="ajuda.html">Central de ajuda</a></li>
+            <li><a href="#">Acessibilidade</a></li>
+          </ul>
+        </div>
+
+        <div class="rodape-col">
+          <h3>Contato e Dados</h3>
+          <ul>
+            <li><a href="#">CNPJ: [CNPJ]</a></li>
+            <li><a href="#">Endereço: [ENDEREÇO]</a></li>
+            <li><a href="#">Telefone: [TELEFONE]</a></li>
+            <li><a href="#">E-mail: [E-MAIL]</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="card">
-        <div class="circulo roxo"><span><i class="fa-solid fa-shield-halved"></i></span></div>
-        <h4>Seguro e confiável</h4>
-        <p>Seus dados protegidos com tecnologia e seguindo as normas de segurança do governo federal.</p>
+
+      <div class="rodape-base">
+        <p class="copy">© 2026 SISVET — Sistema Integrado de Saúde Veterinária. Todos os direitos reservados.</p>
+
+        <div class="rodape-social" aria-label="Redes sociais">
+          <a href="#" aria-label="Rede social 1 ([REDES SOCIAIS])"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Rede social 2 ([REDES SOCIAIS])"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Rede social 3 ([REDES SOCIAIS])"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="rodape-links">
+          <a href="#">Privacidade</a>
+          <span aria-hidden="true">|</span>
+          <a href="#">Termos de uso</a>
+          <span aria-hidden="true">|</span>
+          <a href="acessibilidade/acessibilidade.html"><i class="fa-brands fa-accessible-icon" aria-hidden="true"></i>Acessibilidade</a>
+        </div>
       </div>
-      <div class="card">
-        <div class="circulo amarelo"><span><i class="fa-solid fa-paw"></i></span></div>
-        <h4>Mais praticidade</h4>
-        <p>Acompanhe a saúde do seu pet de forma simples, rápida e organizada.</p>
-      </div>
-    </div>
-  </section>
-  <footer class="rodape">
-    <div class="rodape-esq">
-      <div class="brand-footer"><strong>SISVET</strong><span>Sistema Integrado de Saúde Veterinária</span></div>
-    </div>
-    <div><p class="copy">© 2024 - SISVET. Todos os direitos reservados.</p></div>
-    <div class="rodape-links">
-      <a href="#">Acessibilidade</a><span>|</span><a href="#">Termos de uso</a><span>|</span><a href="#">Privacidade</a>
     </div>
   </footer>
+
+<!-- Widget de Libras -->
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget({
+        rootPath: 'https://vlibras.gov.br/app',
+        personalization: 'https://vlibras.gov.br/config/default_logo.json',
+        avatar: 'random',
+        position: 'R',
+    });
+  </script>
+
+<!-- Widget de acessibilidades adicionais -->
+  <script
+    src="https://cdn.jsdelivr.net/gh/ammarahamed/cocoon-a11y@latest/a11y.min.js"
+    data-position="bottom-right"
+    data-color="#1351B4"
+    data-size="48"
+    data-persist="true"
+    defer>
+  </script>
 </body>
 </html>

@@ -181,3 +181,10 @@ body {
         text-align: center;
     }
 }
+
+/*acessibilidade, cor do boneco*/
+
+#cocoon-a11y-btn svg,
+#cocoon-a11y-btn svg path {
+    fill: #FFFFFF !important;
+}

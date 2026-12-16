@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // CPF: 000.000.000-00
@@ -16,29 +15,29 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-  
-const telefone = document.querySelector('input[name="telefone"]');
+    // Telefone: (00) 0000-0000 ou (00) 00000-0000
+    const telefone = document.querySelector('input[name="telefone"]');
 
-if (telefone) {
-    telefone.addEventListener("input", function () {
-        let numeros = telefone.value.replace(/\D/g, "").slice(0, 11);
+    if (telefone) {
+        telefone.addEventListener("input", function () {
+            let numeros = telefone.value.replace(/\D/g, "").slice(0, 11);
 
-        if (numeros.length <= 2) {
-            telefone.value = numeros.length
-                ? "(" + numeros
-                : "";
-        } else if (numeros.length <= 6) {
-            telefone.value = "(" + numeros.slice(0, 2) + ") " +
-                numeros.slice(2);
-        } else if (numeros.length <= 10) {
-            telefone.value = "(" + numeros.slice(0, 2) + ") " +
-                numeros.slice(2, 6) + "-" + numeros.slice(6);
-        } else {
-            telefone.value = "(" + numeros.slice(0, 2) + ") " +
-                numeros.slice(2, 7) + "-" + numeros.slice(7);
-        }
-    });
-}
+            if (numeros.length <= 2) {
+                telefone.value = numeros.length
+                    ? "(" + numeros
+                    : "";
+            } else if (numeros.length <= 6) {
+                telefone.value = "(" + numeros.slice(0, 2) + ") " +
+                    numeros.slice(2);
+            } else if (numeros.length <= 10) {
+                telefone.value = "(" + numeros.slice(0, 2) + ") " +
+                    numeros.slice(2, 6) + "-" + numeros.slice(6);
+            } else {
+                telefone.value = "(" + numeros.slice(0, 2) + ") " +
+                    numeros.slice(2, 7) + "-" + numeros.slice(7);
+            }
+        });
+    }
 
     // CEP: 00000-000
     const cep = document.querySelector('input[name="cep"]');
@@ -61,6 +60,18 @@ if (telefone) {
     if (estado) {
         estado.addEventListener("input", function () {
             estado.value = estado.value
+                .replace(/[^a-zA-Z]/g, "")
+                .toUpperCase()
+                .slice(0, 2);
+        });
+    }
+
+    // Estado do CRMV (veterinário): somente duas letras maiúsculas
+    const crmvEstado = document.querySelector('input[name="crmv_state"]');
+
+    if (crmvEstado) {
+        crmvEstado.addEventListener("input", function () {
+            crmvEstado.value = crmvEstado.value
                 .replace(/[^a-zA-Z]/g, "")
                 .toUpperCase()
                 .slice(0, 2);
